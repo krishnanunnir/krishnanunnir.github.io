@@ -1,145 +1,230 @@
 import { resume, site } from "../data/site.mjs";
 import { esc, icons } from "./layout.mjs";
 
-export function renderResume() {
-  const highlightsHtml = resume.highlights
-    .map(
-      (h) => `
-          <div class="resume-highlight">
-            <span class="resume-highlight__val">${esc(h.value)}</span>
-            <span class="resume-highlight__lbl">${esc(h.label)}</span>
-          </div>`
-    )
-    .join("");
+const MONOGRAPH_PROJECTS = [
+  {
+    name: "Vulcan Launcher",
+    href: "https://vulcanlauncher.dev/",
+    summary: "0.7 MB Android launcher, 0 permissions, 180+ stars",
+  },
+  {
+    name: "Tandem",
+    href: "https://artifact.bizzaretor.com/p/tandem",
+    summary: "Rust-sandboxed desktop workspace for coding agents",
+  },
+  {
+    name: "Manre",
+    href: "https://github.com/krishnanunnir/manre",
+    summary: "React/Django discovery platform, 500+ users",
+  },
+  {
+    name: "Remote Machine Monitor",
+    href: "https://github.com/krishnanunnir/rmm",
+    summary: "Allowlisted Python Telegram bot, 55+ stars",
+  },
+];
 
-  const experienceHtml = resume.experience
-    .map(
-      (role) => `
-        <article class="resume-role">
-          <div class="resume-role__head">
-            <div>
-              <span class="resume-role__company">${esc(role.company)}</span>
-              <span class="resume-role__title">${esc(role.role)}</span>
-            </div>
-            <span class="resume-role__period">${esc(role.period)}</span>
-          </div>
-          <ul class="resume-role__bullets">
-            ${role.bullets.map((b) => `<li>${esc(b)}</li>`).join("\n            ")}
-          </ul>
-        </article>`
-    )
-    .join("");
+export function renderResumePage() {
+  const title = `Resume — ${site.name}`;
+  const description =
+    "Engineering resume of Krishnanunni R — Senior Software Engineer specializing in Python, Django, Go, React, TypeScript, and high-throughput data ingestion systems.";
+  const canonical = `${site.url}/resume/`;
 
-  const projectsHtml = resume.selectedProjects
-    .map((p) => {
-      const displayHost = (p.url || p.repo).replace(/^https?:\/\//, "").replace(/\/$/, "");
-      return `
-        <div class="resume-project">
-          <div class="resume-project__head">
-            <a class="resume-project__name" href="${esc(p.url || p.repo)}" target="_blank" rel="noopener noreferrer">${esc(p.name)}</a>
-            <a class="resume-project__link" href="${esc(p.repo)}" target="_blank" rel="noopener noreferrer">${esc(displayHost)}</a>
-          </div>
-          <p>${esc(p.detail)}</p>
-        </div>`;
+  const navItems = site.nav
+    .map((item) => {
+      const current = item.key === "resume" ? ' aria-current="page"' : "";
+      return `<a href="${item.href}"${current}>${esc(item.label)}</a>`;
     })
-    .join("");
+    .join("\n          ");
+
+  const ossHtml = MONOGRAPH_PROJECTS.map(
+    (p) => `
+            <li class="oss-item">
+              <a class="oss-item__name" href="${esc(p.href)}" target="_blank" rel="noopener noreferrer">${esc(p.name)}</a>
+              <p class="oss-item__desc">${esc(p.summary)}</p>
+            </li>`
+  ).join("");
 
   const skillsHtml = resume.skills
     .map(
       (s) => `
-        <div class="resume-skill-row">
-          <dt>${esc(s.group)}</dt>
-          <dd>${esc(s.items.join(", "))}</dd>
-        </div>`
+            <div class="skills-row">
+              <dt>${esc(s.group)}</dt>
+              <dd>${esc(s.items.join(", "))}</dd>
+            </div>`
     )
     .join("");
 
-  const educationHtml = resume.education
+  const eduHtml = resume.education
     .map(
       (e) => `
-        <div class="resume-edu">
-          <div>
-            <div class="resume-edu__school">${esc(e.school)}</div>
-            <div class="resume-edu__degree">${esc(e.degree)}</div>
-          </div>
-          <span class="resume-role__period">${esc(e.period)}</span>
-        </div>`
+            <div class="edu-entry">
+              <p class="edu-entry__school">${esc(e.school)}</p>
+              <p class="edu-entry__degree">${esc(e.degree)} (${esc(e.period)})</p>
+            </div>`
     )
     .join("");
 
-  return `
-    <div class="resume-wrap">
-      <div class="container">
-        <div class="resume-toolbar no-print">
-          <div class="resume-toolbar__meta">
-            <a href="/">Home</a>
-            <span>/</span>
-            <span>Resume</span>
-          </div>
-          <div class="resume-toolbar__actions">
-            <button type="button" class="btn btn--primary" data-print-resume>
-              ${icons.printer}
-              <span>Print / Save PDF</span>
-            </button>
-            <button type="button" class="btn btn--ghost" data-copy="${esc(site.resumeEmail)}">
-              ${icons.copy}
-              <span data-copy-label>${esc(site.resumeEmail)}</span>
-            </button>
-            <a class="btn btn--ghost" href="${esc(site.socials.linkedin)}" target="_blank" rel="noopener noreferrer">
-              <span>LinkedIn</span>
-              ${icons.arrowUpRight}
-            </a>
-            <a class="btn btn--ghost" href="${esc(site.socials.github)}" target="_blank" rel="noopener noreferrer">
-              <span>GitHub</span>
-              ${icons.arrowUpRight}
-            </a>
-          </div>
+  const experienceHtml = resume.experience
+    .map((role, index) => {
+      const archNote =
+        index === 0
+          ? `
+            <details class="arch-fold">
+              <summary>
+                <span class="fold-plus">Read system architecture note +</span>
+                <span class="fold-minus">Hide system architecture note −</span>
+              </summary>
+              <div class="arch-fold__body">
+                <p>
+                  Domain Specific Language-based SaaS ingestion framework supporting 20+ identity platforms and 60+ data points — scaling throughput to 2.8M API calls/day at a 99% success rate while cutting new integration build times from 5 days to 1 day.
+                </p>
+                <p>
+                  Paired with an O365 document ingestion pipeline built to detect and mitigate data leaks, upstream data-corruption fixes that lifted system-wide accuracy by 3%, and custom AI-assisted debugging tooling built as team AI Champion.
+                </p>
+              </div>
+            </details>`
+          : "";
+
+      return `
+          <article class="role-entry">
+            <div class="role-entry__head">
+              <h3 class="role-entry__title">${esc(role.company)}<span class="role-sep" aria-hidden="true">—</span>${esc(role.role)}</h3>
+              <span class="role-entry__period">${esc(role.period)}</span>
+            </div>
+            <ul class="role-entry__bullets">
+              ${role.bullets.map((b) => `<li>${esc(b)}</li>`).join("\n              ")}
+            </ul>${archNote}
+          </article>`;
+    })
+    .join("");
+
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light" />
+  <title>${esc(title)}</title>
+  <meta name="description" content="${esc(description)}" />
+  <link rel="canonical" href="${esc(canonical)}" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="${esc(title)}" />
+  <meta property="og:description" content="${esc(description)}" />
+  <meta property="og:url" content="${esc(canonical)}" />
+  <meta property="og:site_name" content="${esc(site.name)}" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:creator" content="@${esc(site.handle)}" />
+  <meta name="twitter:title" content="${esc(title)}" />
+  <meta name="twitter:description" content="${esc(description)}" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="alternate" type="application/rss+xml" title="${esc(site.name)}" href="/feed.xml" />
+  <link rel="stylesheet" href="/assets/resume.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="folio-bar">
+    <div class="frame folio-bar__inner">
+      <a class="folio-brand" href="/">${esc(site.domain)}</a>
+      <nav class="folio-nav" aria-label="Primary">
+        ${navItems}
+      </nav>
+      <div class="folio-contact">
+        <button type="button" class="folio-email" data-copy="${esc(site.resumeEmail)}" title="Copy email address">
+          <span data-copy-label>${esc(site.resumeEmail)}</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="masthead" aria-label="Identity and summary">
+      <div class="frame masthead__inner">
+        <div>
+          <h1 class="masthead__name">${esc(site.name)}</h1>
+          <p class="masthead__role">${esc(resume.headline)} — ${esc(resume.subheadline)}</p>
+          <p class="masthead__summary">
+            7+ years building high-throughput data ingestion frameworks, distributed backend platforms, and lean open-source software.
+          </p>
         </div>
 
-        <article class="resume-sheet" aria-label="Resume of ${esc(site.name)}">
-          <header class="resume-header">
-            <div>
-              <h1 class="resume-header__name">${esc(site.name)}</h1>
-              <p class="resume-header__role">${esc(resume.headline)} · ${esc(resume.subheadline)}</p>
+        <div class="masthead__aside">
+          <button type="button" class="print-btn" data-print-resume>
+            ${icons.printer}
+            <span>Print / Save PDF</span>
+          </button>
+          <dl class="spec-ledger" aria-label="Profile details">
+            <div class="spec-ledger__row spec-ledger__row--print-only">
+              <dt>Email</dt>
+              <dd><a href="mailto:${esc(site.resumeEmail)}">${esc(site.resumeEmail)}</a></dd>
             </div>
-            <div class="resume-contact">
-              <a href="mailto:${esc(site.resumeEmail)}">${esc(site.resumeEmail)}</a>
-              <a href="${esc(site.url)}">${esc(site.domain)}</a>
-              <a href="${esc(site.socials.linkedin)}" target="_blank" rel="noopener noreferrer">linkedin.com/in/krishnanunnir</a>
-              <a href="${esc(site.socials.github)}" target="_blank" rel="noopener noreferrer">github.com/krishnanunnir</a>
+            <div class="spec-ledger__row">
+              <dt>Current</dt>
+              <dd>${esc(site.company)} · SWE II</dd>
             </div>
-          </header>
+            <div class="spec-ledger__row">
+              <dt>Exp.</dt>
+              <dd>7+ years · ${esc(site.shortLocation)}</dd>
+            </div>
+            <div class="spec-ledger__row">
+              <dt>GitHub</dt>
+              <dd><a href="${esc(site.socials.github)}" target="_blank" rel="noopener noreferrer">github.com/krishnanunnir</a></dd>
+            </div>
+            <div class="spec-ledger__row">
+              <dt>LinkedIn</dt>
+              <dd><a href="${esc(site.socials.linkedin)}" target="_blank" rel="noopener noreferrer">linkedin.com/in/krishnanunnir</a></dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
 
-          <p class="resume-summary">${esc(resume.summary)}</p>
-
-          <div class="resume-highlights" aria-label="Selected impact metrics">
-            ${highlightsHtml}
-          </div>
-
-          <section id="experience" class="resume-section">
-            <h2 class="resume-section__title">Experience</h2>
-            ${experienceHtml}
+    <section class="spread" aria-label="Resume details">
+      <div class="frame spread__grid">
+        <aside class="spread__rail" aria-label="Open source, skills, and education">
+          <section class="rail-section" id="open-source">
+            <h2 class="col-heading">Open Source</h2>
+            <ul class="oss-list">${ossHtml}
+            </ul>
           </section>
 
-          <section id="open-source" class="resume-section">
-            <h2 class="resume-section__title">Selected Open Source &amp; Projects</h2>
-            <div class="resume-projects-grid">
-              ${projectsHtml}
-            </div>
-          </section>
-
-          <section id="skills" class="resume-section">
-            <h2 class="resume-section__title">Technical Skills</h2>
-            <dl class="resume-skills">
-              ${skillsHtml}
+          <section class="rail-section" id="skills">
+            <h2 class="col-heading">Technical Skills</h2>
+            <dl class="skills-list">${skillsHtml}
             </dl>
           </section>
 
-          <section id="education" class="resume-section">
-            <h2 class="resume-section__title">Education</h2>
-            ${educationHtml}
+          <section class="rail-section" id="education">
+            <h2 class="col-heading">Education</h2>
+            ${eduHtml}
           </section>
-        </article>
+        </aside>
+
+        <section class="spread__manuscript" id="experience" aria-label="Work experience">
+          <h2 class="col-heading">Experience</h2>
+          ${experienceHtml}
+        </section>
       </div>
-    </div>`;
+    </section>
+  </main>
+
+  <footer class="folio-footer">
+    <div class="frame folio-footer__inner">
+      <span>© ${new Date().getFullYear()} ${esc(site.name)} · ${esc(site.domain)}</span>
+      <div class="folio-footer__links">
+        <a href="mailto:${esc(site.resumeEmail)}">${esc(site.resumeEmail)}</a>
+        <a href="/">Home</a>
+        <a href="/projects/">Projects</a>
+        <a href="/blog/">Writing</a>
+        <a href="${esc(site.socials.github)}" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="${esc(site.socials.linkedin)}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/site.js" defer></script>
+</body>
+</html>
+`;
 }

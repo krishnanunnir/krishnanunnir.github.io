@@ -5,3 +5,9 @@ node_modules/
 .env.*
 venv/
 __pycache__/
+.impeccable/mocks/
+.impeccable/review/
+.impeccable/refs/
+.impeccable/build/
+.impeccable/questions/
+.impeccable/config.local.json

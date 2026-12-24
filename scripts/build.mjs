@@ -7,7 +7,7 @@ import { marked } from "marked";
 import { site } from "../src/data/site.mjs";
 import { esc, renderLayout } from "../src/templates/layout.mjs";
 import { renderHome } from "../src/templates/home.mjs";
-import { renderResume } from "../src/templates/resume.mjs";
+import { renderResumePage } from "../src/templates/resume.mjs";
 import { renderProjects } from "../src/templates/projects.mjs";
 import { renderBlogIndex, renderPost } from "../src/templates/blog.mjs";
 import { renderCooking, renderNotFound } from "../src/templates/pages.mjs";
@@ -208,6 +208,7 @@ export function build() {
   // Copy static assets cleanly
   fs.mkdirSync(path.join(ROOT, "assets"), { recursive: true });
   fs.copyFileSync(path.join(ROOT, "src", "styles", "main.css"), path.join(ROOT, "assets", "main.css"));
+  fs.copyFileSync(path.join(ROOT, "src", "styles", "resume.css"), path.join(ROOT, "assets", "resume.css"));
   fs.copyFileSync(path.join(ROOT, "src", "scripts", "site.js"), path.join(ROOT, "assets", "site.js"));
   fs.copyFileSync(path.join(ROOT, "src", "assets", "favicon.svg"), path.join(ROOT, "favicon.svg"));
   copyDir("src/assets/fonts", "assets/fonts");
@@ -228,17 +229,7 @@ export function build() {
     })
   );
 
-  writeFile(
-    "resume/index.html",
-    renderLayout({
-      title: "Resume",
-      description:
-        "Resume of Krishnanunni R — Senior Software Engineer specializing in Python, Django, Go, React, TypeScript, and high-throughput data ingestion systems.",
-      path: "/resume/",
-      activeNav: "resume",
-      body: renderResume(),
-    })
-  );
+  writeFile("resume/index.html", renderResumePage());
 
   writeFile(
     "projects/index.html",
