@@ -1,8 +1,6 @@
 ---
-layout: post
 title: Why you should use tmux on remote machines!
 description: how to run process in background in remote machine
-comments: true
 ---
 
 Based on [this](https://twitter.com/bizzaretor/status/1366099878296883213) twitter thread I wrote.

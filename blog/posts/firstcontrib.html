@@ -4,72 +4,116 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="color-scheme" content="light dark" />
-  <title>Building First Contrib! – Krishnanunni R</title>
+  <title>Building First Contrib! — Krishnanunni R</title>
   <meta name="description" content="Learnings from first contrib." />
+  <link rel="canonical" href="https://bizzaretor.com/blog/posts/firstcontrib.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Building First Contrib! — Krishnanunni R" />
+  <meta property="og:description" content="Learnings from first contrib." />
+  <meta property="og:url" content="https://bizzaretor.com/blog/posts/firstcontrib.html" />
+  <meta property="og:site_name" content="Krishnanunni R" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:creator" content="@bizzaretor" />
+  <meta name="twitter:title" content="Building First Contrib! — Krishnanunni R" />
+  <meta name="twitter:description" content="Learnings from first contrib." />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="alternate" type="application/rss+xml" title="Krishnanunni R" href="/feed.xml" />
-  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&display=swap" />
+  <link rel="stylesheet" href="/assets/main.css" />
+  <script>(function(){try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light"){document.documentElement.setAttribute("data-theme",t);}}catch(e){}})();</script>
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
+  <div class="reading-progress" data-reading-progress aria-hidden="true"></div>
+  <a class="skip-link" href="#main">Skip to content</a>
+
   <header class="site-header">
-    <a class="site-name" href="/">Krishnanunni R</a>
-    <nav aria-label="Site">
-      <a href="/blog/">Writing</a>
-      <a href="/#projects">Projects</a>
-    </nav>
+    <div class="container site-header__inner">
+      <a class="brand" href="/" aria-label="Krishnanunni R Home">
+        <span class="brand__mark" aria-hidden="true">KR</span>
+        <span class="brand__name">Krishnanunni R</span>
+      </a>
+      <div class="header-right">
+        <nav class="site-nav" aria-label="Primary">
+          <a href="/">Home</a>
+          <a href="/projects/">Projects</a>
+          <a href="/blog/" aria-current="page">Writing</a>
+          <a href="/resume/">Resume</a>
+        </nav>
+        <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch theme">
+          <svg class="icon icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg><svg class="icon icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+      </div>
+    </div>
   </header>
 
   <main id="main">
-    <article class="post">
-      <h1 style="view-transition-name:p-firstcontrib">Building First Contrib!</h1>
-      <p class="meta">July 27, 2020 · 5 min read</p>
-      <div class="entry rise">
-        <h4>A walkthrough the process of buidling First Contrib</h4>
-<p><img src="/images/first-contrib.png"></p>
+
+    <article class="article-wrap">
+      <div class="container container--narrow">
+        <a class="back-link" href="/blog/">← All writing</a>
+
+        <header class="article-header">
+          <h1 class="article-header__title" style="view-transition-name:p-firstcontrib">Building First Contrib!</h1>
+          <div class="article-header__meta">
+            <time datetime="2020-07-27">July 27, 2020</time>
+            <span>·</span>
+            <span>5 min read</span>
+            
+          </div>
+        </header>
+
+        <div class="prose">
+          <h4>A walkthrough the process of buidling First Contrib</h4>
+<img src="/images/first-contrib.png">
+
 <p><a href="https://firstcontrib.herokuapp.com/">website</a> <a href="https://github.com/krishnanunnir/opensource-first-contrib-search">repo</a>  </p>
 <p>Contributing to open source is an intimidating task. It includes learning the language of implementation, familiarising with the codebase and setting up a build on a machine. For a newcomer, this is a tough task, pushed further away from his grasp by unfamiliarity with using Github. Github UI is notoriously bad in its intuitiveness.</p>
 <p>Now coming to how I go about searching for open source issues. The process for me involves finding a repo, searching for a beginner-friendly issue to acclimate myself with the codebase, finding the issue already assigned to somebody else and crying in desperation. This ultimately becomes a very frustrating and fruitless exercise. I found this sentiment echoed in Reddit and twitter. With this in mind, I decided to find a way to simplify this process. </p>
 <p>First Contrib was my solution. A way to search for issues relevant to you that has not been assigned to anyone and free for taking, also with the option to distinguish beginner-friendly issues.  </p>
 <iframe src="https://www.youtube.com/embed/fiS4sBCAyfg" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
-<p>The first problem was linking a user to the repos he would like contributing to. I made an assumption here - a user who wants to contribute to a repo would star that repo. Now I looked at the issues in these repos, that are open and unassigned. The next question would be how to identify beginner-friendly issues. I searched for issues with labels like the "beginner friendly", "good first issue" if an issue has one of these labels, the status of the issue is set as beginner-friendly and this could be somehow shown in the UI.</p>
+<p>The first problem was linking a user to the repos he would like contributing to. I made an assumption here - a user who wants to contribute to a repo would star that repo. Now I looked at the issues in these repos, that are open and unassigned. The next question would be how to identify beginner-friendly issues. I searched for issues with labels like the &quot;beginner friendly&quot;, &quot;good first issue&quot; if an issue has one of these labels, the status of the issue is set as beginner-friendly and this could be somehow shown in the UI.</p>
 <p>Coming to the implementation, I was doing a course on Nodejs, so I thought of this has a learning experience and went with javascript. This is a project working with APIs, there is no need for a backend but I decided to go with Express since I had plans to convert this into an npm package(Issue up for grabs!), Express because I had a basic knowledge about it.   </p>
 <p>For the templating engine, I thought about going with Pug as I saw it being preferred for use in a lot of places, but I had no clue about Pug and wanted to get started with the project as soon as possible, so I went with EJS, which is a templating engine that closely resembles vanilla Html and the Django default templating system I am already familiar with. </p>
 <p>Now that I had decided on the implementation, it was time to work with the Github API, Github has two versions of API - API V3, which is REST and API V4, which is GraphQL. Owing to my familiarity with REST, I went with it, this would prove to be costly later. As it was my first time with javascript, it took me a bit of time to figure out asynchronous programming.  </p>
 <p>After figuring out the idea of asynchronous programming, I implemented the basic search to find issues for all of the starred repos. I started with the rest of the implementation and I found it to be getting way too complicated. I was making a request to get the starred repos, then requests for getting issue of each repo and I had to clean this data before I could return it. This was becoming a bit tedious.</p>
-<p>My friend was working on another project with Github GraphQL API, he suggested to go with Graphql, initially, I found it a bit intimidating largely due to the documentation lacking solid examples. After tinkering with Graphql for some time, I realised I need to switch as the advantages offered by GraphQl over REST were way too high, for one, I only need to make one request for all of this data and the data returned is based on the query we formulated, so we needn't worry about cleaning it.</p>
+<p>My friend was working on another project with Github GraphQL API, he suggested to go with Graphql, initially, I found it a bit intimidating largely due to the documentation lacking solid examples. After tinkering with Graphql for some time, I realised I need to switch as the advantages offered by GraphQl over REST were way too high, for one, I only need to make one request for all of this data and the data returned is based on the query we formulated, so we needn&#39;t worry about cleaning it.</p>
 <p>For a user with 250 repos with 2 issues each that would satisfy the search condition, with REST API a total of 501 requests would be made, it would take further processing to clean these issues. All of these steps becoem greatly simplified on using GraphQL API and would take just one query.</p>
-<p>After spending a considerable amount of time figuring out GraphQL, I rewrote everything from REST to GraphQL and it wasn't as tough as I thought it would be, it was very easy once I got the hang of it. I needed to slightly clean the data since GraphQL doesn't provide a filter for when an issue is created, instead, they provide a filter for the time the issue was last updated('since') I used this as a primary filter and wrote a filter based on the CreatedAt time.</p>
-<p>The website is nearly completed at this point, the routing and server are handled by Express, NodeJs code. For the beginner-friendly issues, I cross-checked the returned labels with the list of beginner-friendly labels I have defined and set the 'beginnerfriendly' status of the issue of any of the labels of the matches. Based on this status I changed the UI element so that the beginner-friendly issues stood out from the other issues.</p>
-<p>The last challenge was having the time check, that is to return issues from the past week, month or year. This was pretty simple, they had provided a date-time filter('since') as described earlier, the only challenging part was converting to ISO 8601 format, which turned out to be a matter of a function call(toISOString). </p>
+<p>After spending a considerable amount of time figuring out GraphQL, I rewrote everything from REST to GraphQL and it wasn&#39;t as tough as I thought it would be, it was very easy once I got the hang of it. I needed to slightly clean the data since GraphQL doesn&#39;t provide a filter for when an issue is created, instead, they provide a filter for the time the issue was last updated(&#39;since&#39;) I used this as a primary filter and wrote a filter based on the CreatedAt time.</p>
+<p>The website is nearly completed at this point, the routing and server are handled by Express, NodeJs code. For the beginner-friendly issues, I cross-checked the returned labels with the list of beginner-friendly labels I have defined and set the &#39;beginnerfriendly&#39; status of the issue of any of the labels of the matches. Based on this status I changed the UI element so that the beginner-friendly issues stood out from the other issues.</p>
+<p>The last challenge was having the time check, that is to return issues from the past week, month or year. This was pretty simple, they had provided a date-time filter(&#39;since&#39;) as described earlier, the only challenging part was converting to ISO 8601 format, which turned out to be a matter of a function call(toISOString). </p>
 <p>And so first contrib was born.</p>
+
+        </div>
+
+        <nav class="post-nav" aria-label="Adjacent posts"><a class="post-nav__link" href="/blog/posts/vim-to-browse-folders.html">
+          <span class="post-nav__dir">← Older</span>
+          <span class="post-nav__title">Using Vim as a file explorer</span>
+        </a><a class="post-nav__link post-nav__link--next" href="/blog/posts/optimizing-github.html">
+          <span class="post-nav__dir">Newer →</span>
+          <span class="post-nav__title">Optimizing your github profile!</span>
+        </a></nav>
       </div>
-      <nav class="post-nav" aria-label="More posts"><a class="older" href="/blog/posts/vim-to-browse-folders.html"><span>Older</span>Using Vim as a file explorer</a><a class="newer" href="/blog/posts/optimizing-github.html"><span>Newer</span>Optimizing your github profile!</a></nav>
     </article>
   </main>
 
   <footer class="site-footer">
-    <a href="mailto:hello@bizzaretor.com">hello@bizzaretor.com</a>
-    <a href="https://github.com/krishnanunnir">GitHub</a>
-    <a href="https://twitter.com/bizzaretor">Twitter</a>
-    <a href="https://www.linkedin.com/in/krishnanunnir">LinkedIn</a>
-    <a href="/feed.xml">RSS</a>
+    <div class="container site-footer__inner">
+      <span>© 2026 Krishnanunni R · <span class="mono">bizzaretor.com</span></span>
+      <div class="site-footer__links">
+        <a href="mailto:hello@bizzaretor.com">hello@bizzaretor.com</a>
+        <a href="https://github.com/krishnanunnir" rel="me">GitHub</a>
+        <a href="https://www.linkedin.com/in/krishnanunnir" rel="me">LinkedIn</a>
+        <a href="https://x.com/bizzaretor" rel="me">X</a>
+        <a href="https://cooking.bizzaretor.com">Cooking</a>
+        <a href="/resume/">Resume</a>
+        <a href="/feed.xml">RSS</a>
+      </div>
+    </div>
   </footer>
 
-  <!-- A pencil figure who walks to the flag as you scroll. Pure CSS; hidden where unsupported. -->
-  <div class="walker" aria-hidden="true">
-    <svg class="flag" viewBox="0 0 20 40"><path d="M4 40V3"/><path d="M4 4l13 5-13 6"/></svg>
-    <svg class="person" viewBox="0 0 40 60">
-      <filter id="pencil"><feTurbulence baseFrequency=".9" numOctaves="2" seed="2"/><feDisplacementMap in="SourceGraphic" scale="1.6"/></filter>
-      <g filter="url(#pencil)">
-        <path class="arm back" d="M20 22v13"/>
-        <path class="leg back" d="M20 36v20h4"/>
-        <path d="M20 17v19"/>
-        <circle cx="20" cy="10" r="7"/>
-        <path class="leg front" d="M20 36v20h4"/>
-        <path class="arm front" d="M20 22v13"/>
-      </g>
-    </svg>
-  </div>
+  <script src="/assets/site.js" defer></script>
 </body>
 </html>

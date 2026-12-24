@@ -1,5 +1,4 @@
 ---
-layout: post
 title: How to Get Hired
 description: Practical strategies for landing a job, from networking to cold emailing recruiters.
 date: 2021-06-01

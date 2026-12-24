@@ -1,9 +1,8 @@
 ---
-layout: post
 title: Building First Contrib!
 description: Learnings from first contrib.
-comments: true
 ---
+
 #### A walkthrough the process of buidling First Contrib
 
 <img src="../images/first-contrib.png">
@@ -39,4 +38,3 @@ The website is nearly completed at this point, the routing and server are handle
 The last challenge was having the time check, that is to return issues from the past week, month or year. This was pretty simple, they had provided a date-time filter('since') as described earlier, the only challenging part was converting to ISO 8601 format, which turned out to be a matter of a function call(toISOString). 
 
 And so first contrib was born.
-

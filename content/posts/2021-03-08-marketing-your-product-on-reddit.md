@@ -1,8 +1,6 @@
 ---
-layout: post
 title: Marketing your product on Reddit
 description: How to make a reddit post for promoting your product that doesn't get downvoted.
-comments: true
 ---
 
 Based on [this](https://twitter.com/bizzaretor/status/1372563104614260738) twitter thread I wrote.

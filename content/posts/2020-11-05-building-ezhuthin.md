@@ -1,8 +1,6 @@
 ---
-layout: post
 title: Building ezhuth.in!
 description: Learnings from building a Malayalam social media website.
-comments: true
 ---
 
 For the past few months I have been working on building [ezhuth.in](ezhuth.in). Here are the lessons learned in the process.

@@ -1,8 +1,6 @@
 ---
-layout: post
 title: Getting a personal domain - pros and hows.
 description: cheapest ways to set up your own domain.
-comments: true
 ---
 
 Based on [this](https://twitter.com/bizzaretor/status/1365616817834586117) twitter thread I wrote.

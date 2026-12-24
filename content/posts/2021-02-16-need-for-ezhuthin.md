@@ -1,10 +1,8 @@
 ---
-layout: post
 title: Why I am building a Malayalam social media.
 description: The need for a social media website in Malayalam.
-comments: true
 ---
- 
+
 Malayalam content has largely been restricted to websites like Facebook, Youtube and TikTok.  These platforms have their own issues and I am trying to solve few of them with http://ezhuth.in.
 
 1. Facebook has a lot of Malayalam discussions and literature but they are lost past a few days, and it is very difficult to rediscover this content. Basically we are losing out on quality content once Facebook has decided it is not viable to show a post algorithmically.

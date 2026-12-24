@@ -1,0 +1,16 @@
+{
+  "name": "bizzaretor-site",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Personal website, projects, writing, and resume for Krishnanunni R (bizzaretor.com)",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev": "node scripts/dev.mjs",
+    "check": "node scripts/check.mjs"
+  },
+  "devDependencies": {
+    "gray-matter": "^4.0.3",
+    "marked": "^15.0.7"
+  }
+}

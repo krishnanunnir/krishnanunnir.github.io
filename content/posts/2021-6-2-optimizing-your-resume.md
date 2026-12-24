@@ -1,5 +1,4 @@
 ---
-layout: post
 title: Optimizing Your Resume
 description: Key tips to make your resume stand out and get noticed by recruiters.
 date: 2021-06-02

@@ -1,5 +1,4 @@
 ---
-layout: post
 title: Cold Emailing for Jobs
 description: How to cold email recruiters and network effectively for job opportunities.
 date: 2021-06-02
