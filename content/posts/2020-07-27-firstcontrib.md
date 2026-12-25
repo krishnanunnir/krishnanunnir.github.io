@@ -1,11 +1,11 @@
 ---
 title: Building First Contrib!
-description: Learnings from first contrib.
+description: "How I built First Contrib to help developers find beginner-friendly open-source issues in their starred GitHub repos without fighting GitHub UI."
 ---
 
 #### A walkthrough the process of buidling First Contrib
 
-<img src="../images/first-contrib.png">
+<img src="/images/first-contrib.webp" alt="First Contrib web interface listing open issues from starred GitHub repositories" width="1600" height="877" loading="lazy" />
 
 [website](https://firstcontrib.herokuapp.com/) [repo](https://github.com/krishnanunnir/opensource-first-contrib-search)  
 

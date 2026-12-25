@@ -1,6 +1,6 @@
 ---
 title: Building ezhuth.in!
-description: Learnings from building a Malayalam social media website.
+description: "Lessons from building and deploying Ezhuth.in with Django, Gunicorn, Nginx, and Certbot — from scaling past a side project to reading Django source code."
 ---
 
 For the past few months I have been working on building [ezhuth.in](ezhuth.in). Here are the lessons learned in the process.

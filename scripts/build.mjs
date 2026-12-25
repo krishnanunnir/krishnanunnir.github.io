@@ -1,16 +1,17 @@
 #!/usr/bin/env node
+import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import matter from "gray-matter";
 import { marked } from "marked";
 import { site } from "../src/data/site.mjs";
-import { esc, renderLayout } from "../src/templates/layout.mjs";
+import { esc, personEntity, renderLayout } from "../src/templates/layout.mjs";
 import { renderHome } from "../src/templates/home.mjs";
 import { renderResumePage } from "../src/templates/resume.mjs";
 import { renderProjects } from "../src/templates/projects.mjs";
 import { renderBlogIndex, renderPost } from "../src/templates/blog.mjs";
-import { renderCooking, renderNotFound } from "../src/templates/pages.mjs";
+import { renderNotFound } from "../src/templates/pages.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
@@ -169,14 +170,30 @@ ${items}
 `;
 }
 
+function gitLastMod(paths, fallback) {
+  try {
+    const out = execFileSync("git", ["log", "-1", "--format=%cs", "--", ...paths], {
+      cwd: ROOT,
+      encoding: "utf8",
+      stdio: ["ignore", "pipe", "ignore"],
+    }).trim();
+    return /^\d{4}-\d{2}-\d{2}$/.test(out) ? out : fallback;
+  } catch {
+    return fallback;
+  }
+}
+
 function buildSitemap(publishedPosts) {
   const today = new Date().toISOString().slice(0, 10);
+  const latestPostDate = publishedPosts[0]?.isoDate || today;
   const staticUrls = [
-    { loc: `${site.url}/`, lastmod: today },
-    { loc: `${site.url}/projects/`, lastmod: today },
-    { loc: `${site.url}/blog/`, lastmod: today },
-    { loc: `${site.url}/resume/`, lastmod: today },
-    { loc: `${site.url}/cooking/`, lastmod: today },
+    { loc: `${site.url}/`, lastmod: gitLastMod(["src/templates/home.mjs", "src/data/site.mjs"], today) },
+    { loc: `${site.url}/projects/`, lastmod: gitLastMod(["src/templates/projects.mjs", "src/data/site.mjs"], today) },
+    {
+      loc: `${site.url}/blog/`,
+      lastmod: gitLastMod(["src/templates/blog.mjs", "content/posts"], latestPostDate),
+    },
+    { loc: `${site.url}/resume/`, lastmod: gitLastMod(["src/templates/resume.mjs", "src/data/site.mjs"], today) },
   ];
 
   const postUrls = publishedPosts.map((p) => ({
@@ -211,13 +228,33 @@ export function build() {
   fs.copyFileSync(path.join(ROOT, "src", "styles", "resume.css"), path.join(ROOT, "assets", "resume.css"));
   fs.copyFileSync(path.join(ROOT, "src", "scripts", "site.js"), path.join(ROOT, "assets", "site.js"));
   fs.copyFileSync(path.join(ROOT, "src", "assets", "favicon.svg"), path.join(ROOT, "favicon.svg"));
+  fs.copyFileSync(path.join(ROOT, "src", "assets", "og-default.png"), path.join(ROOT, "assets", "og-default.png"));
+  fs.copyFileSync(path.join(ROOT, "src", "assets", "og-resume.png"), path.join(ROOT, "assets", "og-resume.png"));
   copyDir("src/assets/fonts", "assets/fonts");
+
+  // Remove retired /cooking/ route directory if present
+  fs.rmSync(path.join(ROOT, "cooking"), { recursive: true, force: true });
 
   // Disable Jekyll explicitly on GitHub Pages and keep CNAME intact
   writeFile(".nojekyll", "");
   writeFile("CNAME", `${site.domain}\n`);
 
   // Core pages
+  const homeJsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      personEntity(),
+      {
+        "@type": "WebSite",
+        "@id": `${site.url}/#website`,
+        url: `${site.url}/`,
+        name: site.name,
+        description: site.description,
+        publisher: { "@id": `${site.url}/#person` },
+      },
+    ],
+  };
+
   writeFile(
     "index.html",
     renderLayout({
@@ -225,6 +262,7 @@ export function build() {
       description: site.description,
       path: "/",
       activeNav: "home",
+      jsonLd: homeJsonLd,
       body: renderHome({ posts: publishedPosts }),
     })
   );
@@ -260,29 +298,52 @@ export function build() {
     const pubIndex = publishedPosts.findIndex((p) => p.slug === post.slug);
     const newer = pubIndex > 0 ? publishedPosts[pubIndex - 1] : null;
     const older = pubIndex >= 0 && pubIndex + 1 < publishedPosts.length ? publishedPosts[pubIndex + 1] : null;
+    const postPath = `/blog/posts/${post.slug}.html`;
+    const postUrl = `${site.url}${postPath}`;
+    const postJsonLd = post.draft
+      ? null
+      : {
+          "@context": "https://schema.org",
+          "@graph": [
+            personEntity(),
+            {
+              "@type": "BlogPosting",
+              "@id": `${postUrl}#article`,
+              headline: post.title,
+              description: post.description || site.description,
+              datePublished: post.isoDate,
+              url: postUrl,
+              image: `${site.url}/assets/og-default.png`,
+              author: { "@id": `${site.url}/#person` },
+              publisher: { "@id": `${site.url}/#person` },
+              mainEntityOfPage: { "@type": "WebPage", "@id": postUrl },
+            },
+            {
+              "@type": "BreadcrumbList",
+              itemListElement: [
+                { "@type": "ListItem", position: 1, name: "Home", item: `${site.url}/` },
+                { "@type": "ListItem", position: 2, name: "Writing", item: `${site.url}/blog/` },
+                { "@type": "ListItem", position: 3, name: post.title, item: postUrl },
+              ],
+            },
+          ],
+        };
     writeFile(
       `blog/posts/${post.slug}.html`,
       renderLayout({
         title: post.title,
         description: post.description || site.description,
-        path: `/blog/posts/${post.slug}.html`,
+        path: postPath,
         activeNav: "blog",
         readingProgress: true,
         ogType: "article",
+        publishedTime: post.isoDate,
+        robots: post.draft ? "noindex, follow" : "max-image-preview:large",
+        jsonLd: postJsonLd,
         body: renderPost({ post, newer, older }),
       })
     );
   }
-
-  writeFile(
-    "cooking/index.html",
-    renderLayout({
-      title: "Cooking",
-      description: "Recipes, meal planning, and kitchen experiments by Krishnanunni R.",
-      path: "/cooking/",
-      body: renderCooking(),
-    })
-  );
 
   writeFile(
     "404.html",
@@ -290,6 +351,8 @@ export function build() {
       title: "Page Not Found",
       description: "This page could not be found.",
       path: "/404.html",
+      robots: "noindex, follow",
+      omitCanonical: true,
       body: renderNotFound(),
     })
   );

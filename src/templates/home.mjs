@@ -134,7 +134,7 @@ export function renderHome({ posts }) {
             Building reliable systems <em>and</em> small, fast tools.
           </h1>
           <p class="hero__lead">
-            I'm <strong>${esc(site.name)}</strong> — a senior software engineer with 7+ years building high-throughput data ingestion frameworks, backend platforms, and web applications across <strong>Abnormal AI</strong>, <strong>LevelAI</strong>, <strong>Instawork</strong>, and <strong>Zoho</strong>. Outside work, I ship lean open-source apps — from a 0.7 MB Android launcher to desktop workspaces for coding agents — and log recipes at <a href="${esc(site.socials.cooking)}" target="_blank" rel="noopener noreferrer">cooking.bizzaretor.com</a>.
+            I'm <strong>${esc(site.name)}</strong> — a senior software engineer with 7+ years building high-throughput data ingestion frameworks, backend platforms, and web applications across <strong>Abnormal AI</strong>, <strong>LevelAI</strong>, <strong>Instawork</strong>, and <strong>Zoho</strong>. Outside work, I ship lean open-source apps — from a 0.7 MB Android launcher to desktop workspaces for coding agents.
           </p>
           <div class="hero__actions">
             <a class="btn btn--primary" href="/resume/">
@@ -226,37 +226,19 @@ export function renderHome({ posts }) {
 
     <section class="section">
       <div class="container">
-        <div class="closing-grid">
-          <div class="closing-card">
-            <div>
-              <span class="section__kicker">Off the clock</span>
-              <h3>In the kitchen</h3>
-              <p>
-                Cooking is where creativity meets precision — not unlike building software. I keep my tested recipes, meal planner, and calorie notes in a small static site of its own.
-              </p>
-            </div>
-            <div>
-              <a class="btn btn--secondary" href="${esc(site.socials.cooking)}" target="_blank" rel="noopener noreferrer">
-                <span>Browse cooking.bizzaretor.com</span>
-                ${icons.arrowUpRight}
-              </a>
-            </div>
+        <div class="closing-card">
+          <div>
+            <span class="section__kicker">Say hello</span>
+            <h3>Always happy to talk shop</h3>
+            <p>
+              Whether it's backend architecture, data ingestion systems, lean Android engineering, or open source — drop a note or grab my resume.
+            </p>
           </div>
-
-          <div class="closing-card">
-            <div>
-              <span class="section__kicker">Say hello</span>
-              <h3>Always happy to talk shop</h3>
-              <p>
-                Whether it's backend architecture, data ingestion systems, lean Android engineering, or open source — drop a note or grab my resume.
-              </p>
-            </div>
-            <div class="social-row">
-              <a class="btn btn--primary" href="mailto:${esc(site.email)}">Email me</a>
-              <a class="btn btn--ghost" href="/resume/">Resume</a>
-              <a class="btn btn--ghost" href="${esc(site.socials.github)}" target="_blank" rel="noopener noreferrer">GitHub</a>
-              <a class="btn btn--ghost" href="${esc(site.socials.linkedin)}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-            </div>
+          <div class="social-row">
+            <a class="btn btn--primary" href="mailto:${esc(site.email)}">Email me</a>
+            <a class="btn btn--ghost" href="/resume/">Resume</a>
+            <a class="btn btn--ghost" href="${esc(site.socials.github)}" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a class="btn btn--ghost" href="${esc(site.socials.linkedin)}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
           </div>
         </div>
       </div>

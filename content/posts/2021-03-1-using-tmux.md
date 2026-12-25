@@ -1,6 +1,6 @@
 ---
 title: Why you should use tmux on remote machines!
-description: how to run process in background in remote machine
+description: "Why tmux is essential over remote SSH sessions: managing sessions, windows, and panes, running detached background processes, and keyboard-first control."
 ---
 
 Based on [this](https://twitter.com/bizzaretor/status/1366099878296883213) twitter thread I wrote.

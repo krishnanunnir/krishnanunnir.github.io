@@ -9,6 +9,27 @@ export function esc(value = "") {
     .replaceAll("'", "&#39;");
 }
 
+export function serializeJsonLd(data) {
+  return JSON.stringify(data).replaceAll("<", "\\u003c");
+}
+
+export function personEntity() {
+  return {
+    "@type": "Person",
+    "@id": `${site.url}/#person`,
+    name: site.name,
+    alternateName: [site.fullName, site.handle],
+    url: `${site.url}/`,
+    jobTitle: site.role,
+    worksFor: {
+      "@type": "Organization",
+      name: site.company,
+      url: site.companyUrl,
+    },
+    sameAs: [site.socials.github, site.socials.linkedin, site.socials.x],
+  };
+}
+
 const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light"){document.documentElement.setAttribute("data-theme",t);}}catch(e){}})();`;
 
 export const icons = {
@@ -28,10 +49,16 @@ export function renderLayout({
   activeNav = "",
   readingProgress = false,
   ogType = "website",
+  ogImage = "/assets/og-default.png",
+  publishedTime = "",
+  robots = "max-image-preview:large",
+  omitCanonical = false,
+  jsonLd = null,
   body = "",
 }) {
   const fullTitle = title === site.name ? `${site.name} — Software Engineer` : `${title} — ${site.name}`;
   const canonical = `${site.url}${path}`;
+  const ogImageUrl = ogImage.startsWith("http") ? ogImage : `${site.url}${ogImage}`;
 
   const navItems = site.nav
     .map((item) => {
@@ -40,6 +67,16 @@ export function renderLayout({
     })
     .join("\n          ");
 
+  const canonicalTag = omitCanonical ? "" : `\n  <link rel="canonical" href="${esc(canonical)}" />`;
+  const robotsTag = robots ? `\n  <meta name="robots" content="${esc(robots)}" />` : "";
+  const publishedTag =
+    ogType === "article" && publishedTime
+      ? `\n  <meta property="article:published_time" content="${esc(publishedTime)}" />`
+      : "";
+  const jsonLdTag = jsonLd
+    ? `\n  <script type="application/ld+json">${serializeJsonLd(jsonLd)}</script>`
+    : "";
+
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -47,23 +84,26 @@ export function renderLayout({
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="color-scheme" content="light dark" />
   <title>${esc(fullTitle)}</title>
-  <meta name="description" content="${esc(description)}" />
-  <link rel="canonical" href="${esc(canonical)}" />
+  <meta name="description" content="${esc(description)}" />${robotsTag}${canonicalTag}
   <meta property="og:type" content="${esc(ogType)}" />
   <meta property="og:title" content="${esc(fullTitle)}" />
   <meta property="og:description" content="${esc(description)}" />
   <meta property="og:url" content="${esc(canonical)}" />
   <meta property="og:site_name" content="${esc(site.name)}" />
-  <meta name="twitter:card" content="summary" />
+  <meta property="og:image" content="${esc(ogImageUrl)}" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />${publishedTag}
+  <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:creator" content="@${esc(site.handle)}" />
   <meta name="twitter:title" content="${esc(fullTitle)}" />
   <meta name="twitter:description" content="${esc(description)}" />
+  <meta name="twitter:image" content="${esc(ogImageUrl)}" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="alternate" type="application/rss+xml" title="${esc(site.name)}" href="/feed.xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&display=swap" />
-  <link rel="stylesheet" href="/assets/main.css" />
+  <link rel="stylesheet" href="/assets/main.css" />${jsonLdTag}
   <script>${THEME_INIT_SCRIPT}</script>
 </head>
 <body>
@@ -99,7 +139,6 @@ ${body}
         <a href="${esc(site.socials.github)}" rel="me">GitHub</a>
         <a href="${esc(site.socials.linkedin)}" rel="me">LinkedIn</a>
         <a href="${esc(site.socials.x)}" rel="me">X</a>
-        <a href="${esc(site.socials.cooking)}">Cooking</a>
         <a href="/resume/">Resume</a>
         <a href="/feed.xml">RSS</a>
       </div>

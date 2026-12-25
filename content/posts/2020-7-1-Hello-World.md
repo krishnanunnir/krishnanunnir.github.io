@@ -1,6 +1,6 @@
 ---
 title: Hello World
-description: First blog post.
+description: "Kicking off a personal engineering blog to track ideas, document side projects, and share notes learned while building software."
 ---
 
 #### Intro

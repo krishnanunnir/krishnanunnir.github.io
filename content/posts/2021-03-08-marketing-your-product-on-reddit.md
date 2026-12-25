@@ -1,6 +1,6 @@
 ---
 title: Marketing your product on Reddit
-description: How to make a reddit post for promoting your product that doesn't get downvoted.
+description: "Eight practical lessons for sharing your side project on Reddit without getting downvoted — picking subreddits, timing, GIFs, and real examples."
 ---
 
 Based on [this](https://twitter.com/bizzaretor/status/1372563104614260738) twitter thread I wrote.
@@ -22,27 +22,27 @@ Some of my personal favourites.
 
 Used a gif to show what my product does and r/sideprojects really like novelty products.  
 
-<img src="../images/telegrombot.jpeg">
+<img src="/images/telegrombot.jpeg" alt="Reddit post in r/SideProject showcasing a Telegram remote control bot with a demo GIF" width="1510" height="1326" loading="lazy" />
 
 Tells a story that a lot of people might find relatable.
 
-<img src="../images/firstcontrib.jpeg">
+<img src="/images/firstcontrib.jpeg" alt="Reddit post sharing the story behind building First Contrib" width="1472" height="514" loading="lazy" />
 
 Least favourites
 
 Sounds like I am trying to sell something really hard - and this will put off a lot of people and it was a huge wall of text. Reddit has a very short attention span, so didn't work out.
 
-<img src="../images/firstwritesideproject.jpeg">
+<img src="/images/firstwritesideproject.jpeg" alt="Original promotional Reddit post with a wall of text that received low engagement" width="1300" height="800" loading="lazy" />
 
 I did do rewrite for this which worked surprisingly well. 
 
 Why do you think this had more upvotes than the original in a smaller sub.
 
-<img src="../images/rewritesideproject.jpeg">
+<img src="/images/rewritesideproject.jpeg" alt="Rewritten concise Reddit post that earned significantly more upvotes in a smaller subreddit" width="1506" height="922" loading="lazy" />
 
 Another one of my lesser favourites. The title itself doesn't have any value and doesn't tell a story. Its value if any is only recognizable by a very niche of people.
 
-<img src="../images/djangotexteditor.jpeg">
+<img src="/images/djangotexteditor.jpeg" alt="Reddit post with a niche title that failed to communicate clear value to readers" width="2582" height="1490" loading="lazy" />
 
 
 To conclude, you may do everything in this post right, but in the end the algorithm gods might not favour you. So iterate the process until it works.

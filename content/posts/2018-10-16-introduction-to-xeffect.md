@@ -1,6 +1,6 @@
 ---
 title: Introduction to Xeffect
-description: Using Xeffect as a tool to motivate yourself.
+description: "How the Xeffect 49-day grid builds lasting habits like journaling and meditation through simple daily tracking and positive reinforcement."
 tags: productivity
 ---
 
@@ -8,7 +8,7 @@ tags: productivity
 
 Achieving your goals is a result of consistent practice or making a habit out of practice. Making habits is hard, that is why we need assistance in this pursuit. It is in this regard I will like to introduce Xeffect to you. Keeping track is the key to making positive life changes, this forms the core idea of Xeffect.
 
-<img src="https://miro.medium.com/max/1400/1*aLSrGxr7isF1gQjLqs6yWg.jpeg" />
+<img src="/images/xeffect-grid.webp" alt="Hand-drawn Xeffect 7x7 habit tracking grid with red X marks" width="1400" height="1050" loading="lazy" />
 
 Xeffect is a very simple table, that is marked everyday when you complete the task. For everyday we perform the task we fill a cell in the table. The target being to fill the whole table.
 

@@ -1,6 +1,6 @@
 ---
 title: Optimizing your github profile!
-description: Steps you can take to improve your Github profile.
+description: "Practical steps to make your GitHub profile and repositories stand out to engineers and interviewers, starting with clear READMEs and project structure."
 ---
 
 #### This blog covers steps you can take to optimize your Github profile.

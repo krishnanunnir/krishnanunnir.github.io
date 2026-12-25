@@ -1,6 +1,6 @@
 ---
 title: Using Vim as a file explorer
-description: Using Vim to navigate through a linux filesystem.
+description: "How to open directories directly in Vim with its built-in netrw file explorer to browse, rename, delete, and sort files in Linux projects."
 ---
 
 #### How to use vim as a file explorer?
@@ -15,4 +15,4 @@ This feature is also pretty easy to use, just open the folder like you would ope
 
 Yes! that is it.
 
-<img src="/images/vim-folder.png" />
+<img src="/images/vim-folder.webp" alt="Vim built-in netrw file explorer displaying a directory tree in the terminal" width="1600" height="1017" loading="lazy" />

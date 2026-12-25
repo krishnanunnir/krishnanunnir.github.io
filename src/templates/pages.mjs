@@ -1,38 +1,3 @@
-import { site } from "../data/site.mjs";
-import { esc, icons } from "./layout.mjs";
-
-export function renderCooking() {
-  return `
-    <section class="page-head">
-      <div class="container container--narrow">
-        <span class="section__kicker">Off the Clock</span>
-        <h1 class="page-head__title">Cooking</h1>
-        <p class="page-head__lead">
-          I love experimenting in the kitchen. Cooking is where creativity meets precision — not unlike building software.
-        </p>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="container container--narrow">
-        <div class="closing-card">
-          <div>
-            <h3>Recipes &amp; meal planner</h3>
-            <p>
-              All 24 tested recipes, meal categories, and live calorie tracking live on their own dedicated static site at <strong>cooking.bizzaretor.com</strong>.
-            </p>
-          </div>
-          <div>
-            <a class="btn btn--primary" href="${esc(site.socials.cooking)}" target="_blank" rel="noopener noreferrer">
-              <span>Open cooking.bizzaretor.com</span>
-              ${icons.arrowUpRight}
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>`;
-}
-
 export function renderNotFound() {
   return `
     <section class="not-found">

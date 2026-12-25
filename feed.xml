@@ -6,7 +6,7 @@
     <atom:link href="https://bizzaretor.com/feed.xml" rel="self" type="application/rss+xml" />
     <description>Senior software engineer building high-throughput data platforms, backend systems, and lean open-source tools.</description>
     <language>en</language>
-    <lastBuildDate>Thu, 24 Dec 2026 14:52:02 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 25 Dec 2026 20:03:33 GMT</lastBuildDate>
     <item>
       <title>Cold Emailing for Jobs</title>
       <link>https://bizzaretor.com/blog/posts/cold-emailing.html</link>
@@ -19,7 +19,7 @@
       <link>https://bizzaretor.com/blog/posts/optimizing-your-resume.html</link>
       <guid isPermaLink="true">https://bizzaretor.com/blog/posts/optimizing-your-resume.html</guid>
       <pubDate>Wed, 02 Jun 2021 12:00:00 GMT</pubDate>
-      <description>Key tips to make your resume stand out and get noticed by recruiters.</description>
+      <description>How to structure a software engineering resume for a 6-second recruiter scan: lead with work experience, quantify impact, and link real projects.</description>
     </item>
     <item>
       <title>How to Get Hired</title>
@@ -33,77 +33,77 @@
       <link>https://bizzaretor.com/blog/posts/marketing-your-product-on-reddit.html</link>
       <guid isPermaLink="true">https://bizzaretor.com/blog/posts/marketing-your-product-on-reddit.html</guid>
       <pubDate>Mon, 08 Mar 2021 12:00:00 GMT</pubDate>
-      <description>How to make a reddit post for promoting your product that doesn&#39;t get downvoted.</description>
+      <description>Eight practical lessons for sharing your side project on Reddit without getting downvoted — picking subreddits, timing, GIFs, and real examples.</description>
     </item>
     <item>
       <title>Why you should use tmux on remote machines!</title>
       <link>https://bizzaretor.com/blog/posts/using-tmux.html</link>
       <guid isPermaLink="true">https://bizzaretor.com/blog/posts/using-tmux.html</guid>
       <pubDate>Mon, 01 Mar 2021 12:00:00 GMT</pubDate>
-      <description>how to run process in background in remote machine</description>
+      <description>Why tmux is essential over remote SSH sessions: managing sessions, windows, and panes, running detached background processes, and keyboard-first control.</description>
     </item>
     <item>
       <title>Getting a personal domain - pros and hows.</title>
       <link>https://bizzaretor.com/blog/posts/why-you-should-have-a-personal-domain.html</link>
       <guid isPermaLink="true">https://bizzaretor.com/blog/posts/why-you-should-have-a-personal-domain.html</guid>
       <pubDate>Sat, 27 Feb 2021 12:00:00 GMT</pubDate>
-      <description>cheapest ways to set up your own domain.</description>
+      <description>Why every developer should own a personal domain — hosting a free site on GitHub Pages, setting up custom email with Zoho, and picking a registrar.</description>
     </item>
     <item>
       <title>Why I am building a Malayalam social media.</title>
       <link>https://bizzaretor.com/blog/posts/need-for-ezhuthin.html</link>
       <guid isPermaLink="true">https://bizzaretor.com/blog/posts/need-for-ezhuthin.html</guid>
       <pubDate>Tue, 16 Feb 2021 12:00:00 GMT</pubDate>
-      <description>The need for a social media website in Malayalam.</description>
+      <description>Why Malayalam writing and niche discussions deserve a dedicated, searchable web platform instead of getting buried in algorithmic social feeds.</description>
     </item>
     <item>
       <title>Building ezhuth.in!</title>
       <link>https://bizzaretor.com/blog/posts/building-ezhuthin.html</link>
       <guid isPermaLink="true">https://bizzaretor.com/blog/posts/building-ezhuthin.html</guid>
       <pubDate>Thu, 05 Nov 2020 12:00:00 GMT</pubDate>
-      <description>Learnings from building a Malayalam social media website.</description>
+      <description>Lessons from building and deploying Ezhuth.in with Django, Gunicorn, Nginx, and Certbot — from scaling past a side project to reading Django source code.</description>
     </item>
     <item>
       <title>Optimizing your github profile!</title>
       <link>https://bizzaretor.com/blog/posts/optimizing-github.html</link>
       <guid isPermaLink="true">https://bizzaretor.com/blog/posts/optimizing-github.html</guid>
       <pubDate>Wed, 29 Jul 2020 12:00:00 GMT</pubDate>
-      <description>Steps you can take to improve your Github profile.</description>
+      <description>Practical steps to make your GitHub profile and repositories stand out to engineers and interviewers, starting with clear READMEs and project structure.</description>
     </item>
     <item>
       <title>Building First Contrib!</title>
       <link>https://bizzaretor.com/blog/posts/firstcontrib.html</link>
       <guid isPermaLink="true">https://bizzaretor.com/blog/posts/firstcontrib.html</guid>
       <pubDate>Mon, 27 Jul 2020 12:00:00 GMT</pubDate>
-      <description>Learnings from first contrib.</description>
+      <description>How I built First Contrib to help developers find beginner-friendly open-source issues in their starred GitHub repos without fighting GitHub UI.</description>
     </item>
     <item>
       <title>Using Vim as a file explorer</title>
       <link>https://bizzaretor.com/blog/posts/vim-to-browse-folders.html</link>
       <guid isPermaLink="true">https://bizzaretor.com/blog/posts/vim-to-browse-folders.html</guid>
       <pubDate>Sat, 04 Jul 2020 12:00:00 GMT</pubDate>
-      <description>Using Vim to navigate through a linux filesystem.</description>
+      <description>How to open directories directly in Vim with its built-in netrw file explorer to browse, rename, delete, and sort files in Linux projects.</description>
     </item>
     <item>
       <title>Hello World</title>
       <link>https://bizzaretor.com/blog/posts/Hello-World.html</link>
       <guid isPermaLink="true">https://bizzaretor.com/blog/posts/Hello-World.html</guid>
       <pubDate>Wed, 01 Jul 2020 12:00:00 GMT</pubDate>
-      <description>First blog post.</description>
+      <description>Kicking off a personal engineering blog to track ideas, document side projects, and share notes learned while building software.</description>
     </item>
     <item>
       <title>Motivation is destroying your life.</title>
       <link>https://bizzaretor.com/blog/posts/motivation-is-destorying-your-life.html</link>
       <guid isPermaLink="true">https://bizzaretor.com/blog/posts/motivation-is-destorying-your-life.html</guid>
       <pubDate>Fri, 25 Oct 2019 12:00:00 GMT</pubDate>
-      <description>Motivation and discipline.</description>
+      <description>Why chasing motivational videos and quotes holds you back, and why showing up every day with steady discipline is what actually builds results.</description>
     </item>
     <item>
       <title>Introduction to Xeffect</title>
       <link>https://bizzaretor.com/blog/posts/introduction-to-xeffect.html</link>
       <guid isPermaLink="true">https://bizzaretor.com/blog/posts/introduction-to-xeffect.html</guid>
       <pubDate>Tue, 16 Oct 2018 12:00:00 GMT</pubDate>
-      <description>Using Xeffect as a tool to motivate yourself.</description>
+      <description>How the Xeffect 49-day grid builds lasting habits like journaling and meditation through simple daily tracking and positive reinforcement.</description>
     </item>
   </channel>
 </rss>

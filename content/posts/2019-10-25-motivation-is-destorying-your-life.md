@@ -1,6 +1,6 @@
 ---
 title: Motivation is destroying your life.
-description: Motivation and discipline.
+description: "Why chasing motivational videos and quotes holds you back, and why showing up every day with steady discipline is what actually builds results."
 tags: productivity
 ---
 

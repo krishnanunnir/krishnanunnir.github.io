@@ -17,7 +17,6 @@ export const site = {
     github: "https://github.com/krishnanunnir",
     linkedin: "https://www.linkedin.com/in/krishnanunnir",
     x: "https://x.com/bizzaretor",
-    cooking: "https://cooking.bizzaretor.com",
     rss: "/feed.xml",
   },
   nav: [
@@ -172,21 +171,6 @@ export const projects = [
     liveUrl: "https://biflin.vercel.app",
     liveLabel: "biflin.vercel.app",
     repoUrl: "https://github.com/krishnanunnir/bifl.in",
-  },
-  {
-    id: "cooking",
-    name: "Cooking",
-    tagline: "Static recipe manager & meal planner with live calorie tracking.",
-    description:
-      "A personal kitchen catalog of 24 tested recipes organized by meal size with real-time calorie and macro planning, auto-built to cooking.bizzaretor.com.",
-    category: "web",
-    featured: false,
-    year: "2026",
-    stack: ["Python", "Static Site", "GitHub Actions"],
-    metrics: ["24 Recipes"],
-    liveUrl: "https://cooking.bizzaretor.com",
-    liveLabel: "cooking.bizzaretor.com",
-    repoUrl: "https://github.com/krishnanunnir/cooking",
   },
   {
     id: "ezhuth",

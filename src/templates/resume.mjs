@@ -1,5 +1,5 @@
 import { resume, site } from "../data/site.mjs";
-import { esc, icons } from "./layout.mjs";
+import { esc, icons, personEntity, serializeJsonLd } from "./layout.mjs";
 
 const MONOGRAPH_PROJECTS = [
   {
@@ -27,8 +27,23 @@ const MONOGRAPH_PROJECTS = [
 export function renderResumePage() {
   const title = `Resume — ${site.name}`;
   const description =
-    "Engineering resume of Krishnanunni R — Senior Software Engineer specializing in Python, Django, Go, React, TypeScript, and high-throughput data ingestion systems.";
+    "Engineering resume of Krishnanunni R — Senior Software Engineer building Python, Django, Go, React, and high-throughput data ingestion systems.";
   const canonical = `${site.url}/resume/`;
+  const ogImageUrl = `${site.url}/assets/og-resume.png`;
+  const resumeJsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      personEntity(),
+      {
+        "@type": "ProfilePage",
+        "@id": `${canonical}#profile`,
+        url: canonical,
+        name: title,
+        description,
+        mainEntity: { "@id": `${site.url}/#person` },
+      },
+    ],
+  };
 
   const navItems = site.nav
     .map((item) => {
@@ -107,19 +122,25 @@ export function renderResumePage() {
   <meta name="color-scheme" content="light" />
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(description)}" />
+  <meta name="robots" content="max-image-preview:large" />
   <link rel="canonical" href="${esc(canonical)}" />
-  <meta property="og:type" content="website" />
+  <meta property="og:type" content="profile" />
   <meta property="og:title" content="${esc(title)}" />
   <meta property="og:description" content="${esc(description)}" />
   <meta property="og:url" content="${esc(canonical)}" />
   <meta property="og:site_name" content="${esc(site.name)}" />
-  <meta name="twitter:card" content="summary" />
+  <meta property="og:image" content="${esc(ogImageUrl)}" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:creator" content="@${esc(site.handle)}" />
   <meta name="twitter:title" content="${esc(title)}" />
   <meta name="twitter:description" content="${esc(description)}" />
+  <meta name="twitter:image" content="${esc(ogImageUrl)}" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="alternate" type="application/rss+xml" title="${esc(site.name)}" href="/feed.xml" />
   <link rel="stylesheet" href="/assets/resume.css" />
+  <script type="application/ld+json">${serializeJsonLd(resumeJsonLd)}</script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>

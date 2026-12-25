@@ -1,6 +1,6 @@
 ---
 title: Getting a personal domain - pros and hows.
-description: cheapest ways to set up your own domain.
+description: "Why every developer should own a personal domain — hosting a free site on GitHub Pages, setting up custom email with Zoho, and picking a registrar."
 ---
 
 Based on [this](https://twitter.com/bizzaretor/status/1365616817834586117) twitter thread I wrote.

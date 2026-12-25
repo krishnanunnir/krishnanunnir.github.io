@@ -22,6 +22,9 @@ assert(fs.existsSync(path.join(ROOT, "feed.xml")), "Missing feed.xml");
 assert(fs.existsSync(path.join(ROOT, "sitemap.xml")), "Missing sitemap.xml");
 assert(fs.existsSync(path.join(ROOT, "robots.txt")), "Missing robots.txt");
 assert(fs.existsSync(path.join(ROOT, "favicon.svg")), "Missing favicon.svg");
+assert(fs.existsSync(path.join(ROOT, "assets", "og-default.png")), "Missing assets/og-default.png");
+assert(fs.existsSync(path.join(ROOT, "assets", "og-resume.png")), "Missing assets/og-resume.png");
+assert(!fs.existsSync(path.join(ROOT, "cooking", "index.html")), "Retired cooking/index.html should not exist");
 
 // 2. Ensure zero Jekyll remnants
 for (const forbidden of [
@@ -50,7 +53,7 @@ function walk(rel = "") {
 }
 walk();
 
-for (const reqPage of ["index.html", "resume/index.html", "projects/index.html", "blog/index.html", "cooking/index.html", "404.html"]) {
+for (const reqPage of ["index.html", "resume/index.html", "projects/index.html", "blog/index.html", "404.html"]) {
   assert(htmlFiles.includes(reqPage), `Missing required page: ${reqPage}`);
 }
 
@@ -77,7 +80,18 @@ for (const rel of htmlFiles) {
 for (const rel of htmlFiles) {
   const html = fs.readFileSync(path.join(ROOT, rel), "utf8");
   assert(!html.includes("82811"), `Phone number should not be exposed in public HTML: ${rel}`);
+  assert(html.includes('property="og:image"'), `Missing og:image in ${rel}`);
+  const imgTags = html.match(/<img\b[^>]*>/gi) || [];
+  for (const tag of imgTags) {
+    assert(/\balt=/.test(tag), `Image missing alt attribute in ${rel}: ${tag}`);
+  }
 }
+
+// 6. Sitemap hygiene
+const sitemapXml = fs.readFileSync(path.join(ROOT, "sitemap.xml"), "utf8");
+assert(!sitemapXml.includes("/cooking/"), "Retired /cooking/ route must not appear in sitemap.xml");
+assert(!sitemapXml.includes("reddit-compilation-maker.html"), "Draft route must not appear in sitemap.xml");
+assert(!sitemapXml.includes("using-opensource-to-learn-to-sell.html"), "Draft route must not appear in sitemap.xml");
 
 if (errors.length) {
   console.error("Site check FAILED:");

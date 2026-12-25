@@ -1,6 +1,6 @@
 ---
 title: Optimizing Your Resume
-description: Key tips to make your resume stand out and get noticed by recruiters.
+description: "How to structure a software engineering resume for a 6-second recruiter scan: lead with work experience, quantify impact, and link real projects."
 date: 2021-06-02
 tags: career
 ---
